@@ -43,3 +43,21 @@ int getInt(string msg) {
     cin.ignore(10000, '\n');
     return x;
 }
+double getDouble(string msg) {
+    double x;
+    cout << msg;
+    while (!(cin >> x) || x < 0) {
+        cin.clear();
+        cin.ignore(10000, '\n');
+        cout << "Enter a valid amount: ";
+    }
+    cin.ignore(10000, '\n');
+    return x;
+}
+
+string getString(string msg) {
+    string x;
+    cout << msg;
+    getline(cin, x);
+    return x;
+}
