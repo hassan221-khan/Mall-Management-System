@@ -61,3 +61,9 @@ string getString(string msg) {
     getline(cin, x);
     return x;
 }
+// RECURSIVE SEARCH USING POINTERS
+int findShop(int *a, int n, int id, int i = 0) {
+    if (i == n) return -1;
+    if (*(a + i) == id) return i;
+    return findShop(a, n, id, i + 1);
+}
