@@ -72,7 +72,7 @@ int findShop(int *a, int n, int id, int i = 0) {
 // FILE HANDLING
 void saveData() {
     ofstream f;
-
+//file for shops
     f.open("shops.txt");
     for (int i = 0; i < sc; i++)
         f << sID[i] << "|" << sName[i] << "|"
