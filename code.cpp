@@ -328,11 +328,13 @@ void dashboard() {
     cout << "Sales Revenue: Rs. " << sales << "\n";
 }
 // ADMIN MENU
+
 void adminMenu() {
     int ch;
 
     do {
         heading("ADMIN PANEL");
+        //this shows the admin menu with options for managing the mall, shops, billing, and reports
 
         cout << "1. Mall Information\n";
         cout << "2. Shop Management\n";
@@ -343,7 +345,7 @@ void adminMenu() {
         cout << "7. Save Records\n";
         cout << "8. Logout\n";
         ch = getInt("Choice: ");
-
+//switch statement to handle the user's choice and call the appropriate function
         switch (ch) {
             case 1: mallInfo(); break;
             case 2: shopMenu(); break;
