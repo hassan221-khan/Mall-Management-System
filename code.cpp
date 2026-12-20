@@ -122,3 +122,92 @@ void loadData() {
     }
     f.close();
 }
+// MALL INFORMATION
+void mallInfo() {
+    heading("MALL INFORMATION");
+    cout << "Mall: Smart Shopping Mall\n";
+    cout << "Location: Topi, Pakistan\n";
+    cout << "Opening Hours: 10 AM - 10 PM\n";
+    cout << "Floors: 3\n";
+    cout << "Registered Shops: " << sc << "\n";
+}
+
+// SHOP MANAGEMENT
+void addShop() {
+    if (sc == MAX) {
+        cout << "Shop storage full.\n";
+        return;
+    }
+
+    sID[sc] = nextShop++;
+    cout << "Shop ID: " << sID[sc] << "\n";
+    sName[sc] = getString("Shop Name: ");
+    sCategory[sc] = getString("Category: ");
+    sFloor[sc] = getInt("Floor: ");
+    sRent[sc] = getDouble("Monthly Rent: ");
+
+    sc++;
+    saveData();
+    cout << "Shop added.\n";
+}
+
+void displayShops() {
+    heading("SHOP LIST");
+
+    for (int i = 0; i < sc; i++)
+        cout << sID[i] << " | " << sName[i] << " | "
+             << sCategory[i] << " | Floor " << sFloor[i]
+             << " | Rent " << sRent[i] << "\n";
+}
+
+void searchShop() {
+    int id = getInt("Enter Shop ID: ");
+    int i = findShop(sID, sc, id);
+
+    if (i == -1)
+        cout << "Shop not found.\n";
+    else
+        cout << sID[i] << " | " << sName[i]
+             << " | " << sCategory[i] << " | "
+             << sFloor[i] << " | " << sRent[i] << "\n";
+}
+
+void updateShop() {
+    int id = getInt("Enter Shop ID: ");
+    int i = findShop(sID, sc, id);
+
+    if (i == -1) {
+        cout << "Shop not found.\n";
+        return;
+    }
+
+    sName[i] = getString("New Name: ");
+    sCategory[i] = getString("New Category: ");
+    sFloor[i] = getInt("New Floor: ");
+    sRent[i] = getDouble("New Rent: ");
+
+    saveData();
+    cout << "Shop updated.\n";
+}
+
+void deleteShop() {
+    int id = getInt("Enter Shop ID: ");
+    int i = findShop(sID, sc, id);
+
+    if (i == -1) {
+        cout << "Shop not found.\n";
+        return;
+    }
+
+    for (int j = i; j < sc - 1; j++) {
+        sID[j] = sID[j + 1];
+        sName[j] = sName[j + 1];
+        sCategory[j] = sCategory[j + 1];
+        sFloor[j] = sFloor[j + 1];
+        sRent[j] = sRent[j + 1];
+    }
+
+    sc--;
+    saveData();
+    cout << "Shop deleted.\n";
+}
