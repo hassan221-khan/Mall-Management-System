@@ -124,6 +124,7 @@ void loadData() {
     f.close();
 }
 // MALL INFORMATION
+//location and working hours of the mall
 void mallInfo() {
     heading("MALL INFORMATION");
     cout << "Mall: Smart Shopping Mall\n";
