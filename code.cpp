@@ -361,6 +361,41 @@ bool adminLogin() {
     cout << "Incorrect login.\n";
     return false;
 }
+// ADMIN MENU
+void adminMenu() {
+    int ch;
+
+    do {
+        heading("ADMIN PANEL");
+
+        cout << "1. Mall Information\n";
+        cout << "2. Shop Management\n";
+        cout << "3. Billing System\n";
+        cout << "4. Shop Directory\n";
+        cout << "5. Admin Dashboard\n";
+        cout << "6. Sales Report\n";
+        cout << "7. Save Records\n";
+        cout << "8. Logout\n";
+
+        ch = getInt("Choice: ");
+
+        switch (ch) {
+            case 1: mallInfo(); break;
+            case 2: shopMenu(); break;
+            case 3: billing(); break;
+            case 4: directory(); break;
+            case 5: dashboard(); break;
+            case 6: salesReport(); break;
+            case 7:
+                saveData();
+                cout << "\nRecords saved successfully!\n";
+
+                break;
+        }
+
+    } while (ch != 8);
+}
+
 
         // MAIN FUNCTION
 int main() {
