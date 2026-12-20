@@ -121,8 +121,6 @@ void loadData() {
         bc++;
     }
     f.close();
-<<<<<<< HEAD
-=======
 }
 // MALL INFORMATION
 void mallInfo() {
@@ -212,5 +210,86 @@ void deleteShop() {
     sc--;
     saveData();
     cout << "Shop deleted.\n";
->>>>>>> 06c0dfb2d95289e1e9e0daaef6266376adc68501
+}
+void shopMenu() {
+    int ch;
+
+    do {
+        heading("SHOP MANAGEMENT");
+        cout << "1. Add Shop\n2. Display Shops\n";
+        cout << "3. Search Shop\n4. Update Shop\n";
+        cout << "5. Delete Shop\n0. Back\n";
+
+        ch = getInt("Choice: ");
+
+        switch (ch) {
+            case 1: addShop(); break;
+            case 2: displayShops(); break;
+            case 3: searchShop(); break;
+            case 4: updateShop(); break;
+            case 5: deleteShop(); break;
+        }
+
+    } while (ch != 0);
+}
+
+// BILLING SYSTEM
+void billing() {
+    if (bc == MAX || sc == 0) {
+        cout << "Register a shop first.\n";
+        return;
+    }
+
+    int sid = getInt("Shop ID: ");
+    int si = findShop(sID, sc, sid);
+
+    if (si == -1) {
+        cout << "Shop not found.\n";
+        return;
+    }
+
+    int n = getInt("Number of Products: ");
+
+    if (n <= 0 || n > 50) return;
+
+    double subtotal = 0;
+
+    for (int i = 0; i < n; i++) {
+        string name = getString("Product Name: ");
+        double price = getDouble("Price: ");
+        int qty = getInt("Quantity: ");
+
+        if (qty <= 0) {
+            cout << "Invalid quantity.\n";
+            i--;
+            continue;
+        }
+
+        cout << name << " Total: Rs. " << price * qty << "\n";
+        subtotal += price * qty;
+    }
+
+    double discount = 0;
+
+    if (subtotal >= 10000)
+        discount = subtotal * 0.10;
+    else if (subtotal >= 5000)
+        discount = subtotal * 0.05;
+
+    bID[bc] = nextBill++;
+    bShop[bc] = sid;
+    bSubtotal[bc] = subtotal;
+    bDiscount[bc] = discount;
+    bFinal[bc] = subtotal - discount;
+
+    bc++;
+    saveData();
+
+    heading("BILL RECEIPT");
+    cout << fixed << setprecision(2);
+    cout << "Bill ID: " << bID[bc - 1] << "\n";
+    cout << "Shop: " << sName[si] << "\n";
+    cout << "Subtotal: Rs. " << subtotal << "\n";
+    cout << "Discount: Rs. " << discount << "\n";
+    cout << "Final Amount: Rs. " << subtotal - discount << "\n";
 }
