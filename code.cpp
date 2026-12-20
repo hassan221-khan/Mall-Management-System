@@ -1,5 +1,4 @@
 //This project is a simple mall management system that allows users to manage shops, generate bills, and view mall information. It uses arrays to store shop and bill data, and provides functions for adding, displaying, searching, updating, and deleting shops, as well as generating bills and viewing a shop directory. The program also includes file handling to save and load data from text files.
-
 #include <iostream>
 #include <fstream>
 #include <string>
