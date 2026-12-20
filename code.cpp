@@ -327,3 +327,83 @@ void dashboard() {
     cout << "Total Bills: " << bc << "\n";
     cout << "Sales Revenue: Rs. " << sales << "\n";
 }
+// ADMIN MENU
+void adminMenu() {
+    int ch;
+
+    do {
+        heading("ADMIN PANEL");
+
+        cout << "1. Mall Information\n";
+        cout << "2. Shop Management\n";
+        cout << "3. Billing System\n";
+        cout << "4. Shop Directory\n";
+        cout << "5. Admin Dashboard\n";
+        cout << "6. Sales Report\n";
+        cout << "7. Save Records\n";
+        cout << "8. Logout\n";
+        ch = getInt("Choice: ");
+
+        switch (ch) {
+            case 1: mallInfo(); break;
+            case 2: shopMenu(); break;
+            case 3: billing(); break;
+            case 4: directory(); break;
+            case 5: dashboard(); break;
+            case 6:
+                heading("SALES REPORT");
+                if (bc == 0) {
+                    cout << "No bills found.\n";
+                    break;
+                }
+                for (int i = 0; i < bc; i++) {
+                    int shopIndex = findShop(sID, sc, bShop[i]);
+                    cout << "Bill " << bID[i]
+                         << " | Shop: "
+                         << (shopIndex == -1 ? "Deleted Shop" : sName[shopIndex])
+                         << " | Subtotal: Rs. " << fixed << setprecision(2) << bSubtotal[i]
+                         << " | Discount: Rs. " << bDiscount[i]
+                         << " | Final: Rs. " << bFinal[i] << "\n";
+                }
+                break;
+            case 7:
+                saveData();
+                cout << "Records saved.\n";
+                break;
+            case 8:
+                cout << "Logged out.\n";
+                break;
+            default:
+                cout << "Invalid choice.\n";
+        }
+    } while (ch != 8);
+}
+
+int main() {
+    loadData();
+
+    int ch;
+    do {
+        heading("SMART SHOPPING MALL");
+        cout << "1. Admin Login\n";
+        cout << "0. Exit\n";
+        ch = getInt("Choice: ");
+
+        if (ch == 1) {
+            string username = getString("Username: ");
+            string password = getString("Password: ");
+
+            if (username == "admin" && password == "admin") {
+                adminMenu();
+            } else {
+                cout << "Invalid username or password.\n";
+            }
+        } else if (ch != 0) {
+            cout << "Invalid choice.\n";
+        }
+    } while (ch != 0);
+
+    saveData();
+    cout << "Goodbye.\n";
+    return 0;
+}
