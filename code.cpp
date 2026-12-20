@@ -311,3 +311,16 @@ void directory() {
     if (!found)
         cout << "No shops found.\n";
 }
+/ ADMIN DASHBOARD
+void dashboard() {
+    double sales = 0;
+
+    for (int i = 0; i < bc; i++)
+        sales += bFinal[i];
+
+    heading("ADMIN DASHBOARD");
+
+    cout << "Total Shops: " << sc << "\n";
+    cout << "Total Bills: " << bc << "\n";
+    cout << "Sales Revenue: Rs. " << sales << "\n";
+}
