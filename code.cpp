@@ -373,3 +373,23 @@ int main() {
         cout << "1. Admin Login\n";
         cout << "2. Explore Mall\n";
         cout << "0. Exit\n";
+        
+        ch = getInt("Choice: ");
+
+        if (ch == 1) {
+            if (adminLogin())
+                adminMenu();
+        }
+        else if (ch == 2) {
+            mallInfo();
+            displayShops();
+        }
+        else if (ch == 0) {
+            saveData();
+            cout << "Thank you for visiting.\n";
+        }
+        else {
+            cout << "Invalid choice.\n";
+        }
+
+    } while (ch != 0);
