@@ -136,7 +136,6 @@ void mallInfo() {
 }
 
 // SHOP MANAGEMENT
-//functions for adding, displaying, searching, updating, and deleting shops
 void addShop() {
     if (sc == MAX) {
         cout << "Shop storage full.\n";
@@ -328,11 +327,13 @@ void dashboard() {
     cout << "Total Bills: " << bc << "\n";
     cout << "Sales Revenue: Rs. " << sales << "\n";
 }
+
 // SALES REPORT
 void salesReport() {
     double sales = 0, discounts = 0;
 
     heading("SALES REPORT");
+    cout << fixed << setprecision(2);
 
     for (int i = 0; i < bc; i++) {
         cout << "Bill: " << bID[i]
@@ -361,43 +362,14 @@ bool adminLogin() {
     return false;
 }
 
+        // MAIN FUNCTION
+int main() {
+    loadData();
 
-
-
-
-
-// ADMIN MENU
-
-void adminMenu() {
     int ch;
 
     do {
-        heading("ADMIN PANEL");
-        //this shows the admin menu with options for managing the mall, shops, billing, and reports
-
-        cout << "1. Mall Information\n";
-        cout << "2. Shop Management\n";
-        cout << "3. Billing System\n";
-        cout << "4. Shop Directory\n";
-        cout << "5. Admin Dashboard\n";
-        cout << "6. Sales Report\n";
-        cout << "7. Save Records\n";
-        cout << "8. Logout\n";
-        ch = getInt("Choice: ");
-//switch statement to handle the user's choice and call the appropriate function
-        switch (ch) {
-            case 1: mallInfo(); break;
-            case 2: shopMenu(); break;
-            case 3: billing(); break;
-            case 4: directory(); break;
-            case 5: dashboard(); break;
-            case 6: salesReport(); break;
-            case 7:
-                saveData();
-                cout << "\nRecords saved successfully!\n";
-
-                break;
-        }
-
-    } while (ch != 8);
-}
+        cout << "------SMART SHOPPING MALL------\n";
+        cout << "1. Admin Login\n";
+        cout << "2. Explore Mall\n";
+        cout << "0. Exit\n";
