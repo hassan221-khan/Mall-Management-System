@@ -311,7 +311,7 @@ void directory() {
     if (!found)
         cout << "No shops found.\n";
 }
-/ ADMIN DASHBOARD
+// ADMIN DASHBOARD
 void dashboard() {
     double sales = 0;
 
