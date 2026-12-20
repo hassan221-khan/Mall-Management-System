@@ -348,3 +348,16 @@ void salesReport() {
     cout << "Total Discounts: Rs. " << discounts << "\n";
     cout << "Total Sales: Rs. " << sales << "\n";
 }
+// ADMIN LOGIN
+bool adminLogin() {
+    string user = getString("Username: ");
+    string pass = getString("Password: ");
+
+    if (user == "admin" && pass == "admin123") {
+        cout << "Login successful.\n";
+        return true;
+    }
+
+    cout << "Incorrect login.\n";
+    return false;
+}
