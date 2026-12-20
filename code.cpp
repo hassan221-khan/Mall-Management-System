@@ -327,3 +327,24 @@ void dashboard() {
     cout << "Total Bills: " << bc << "\n";
     cout << "Sales Revenue: Rs. " << sales << "\n";
 }
+
+// SALES REPORT
+void salesReport() {
+    double sales = 0, discounts = 0;
+
+    heading("SALES REPORT");
+    cout << fixed << setprecision(2);
+
+    for (int i = 0; i < bc; i++) {
+        cout << "Bill: " << bID[i]
+             << " | Shop: " << bShop[i]
+             << " | Amount: Rs. " << bFinal[i] << "\n";
+
+        sales += bFinal[i];
+        discounts += bDiscount[i];
+    }
+
+    cout << "Total Bills: " << bc << "\n";
+    cout << "Total Discounts: Rs. " << discounts << "\n";
+    cout << "Total Sales: Rs. " << sales << "\n";
+}
