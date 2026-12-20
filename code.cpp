@@ -321,7 +321,7 @@ void dashboard() {
         sales += bFinal[i];
 
     heading("ADMIN DASHBOARD");
-
+//displaying total shops, total bills, and sales revenue this tell the current status of the mall
     cout << "Total Shops: " << sc << "\n";
     cout << "Total Bills: " << bc << "\n";
     cout << "Sales Revenue: Rs. " << sales << "\n";
