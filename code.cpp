@@ -342,4 +342,21 @@ void adminMenu() {
         cout << "6. Sales Report\n";
         cout << "7. Save Records\n";
         cout << "8. Logout\n";
-        
+        ch = getInt("Choice: ");
+
+        switch (ch) {
+            case 1: mallInfo(); break;
+            case 2: shopMenu(); break;
+            case 3: billing(); break;
+            case 4: directory(); break;
+            case 5: dashboard(); break;
+            case 6: salesReport(); break;
+            case 7:
+                saveData();
+                cout << "\nRecords saved successfully!\n";
+
+                break;
+        }
+
+    } while (ch != 8);
+}
