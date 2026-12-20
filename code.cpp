@@ -399,7 +399,6 @@ bool adminLogin() {
     cout << "Incorrect login.\n";
     return false;
 }
-
 int main() {
     loadData();
 
