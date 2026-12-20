@@ -136,6 +136,7 @@ void mallInfo() {
 }
 
 // SHOP MANAGEMENT
+//functions for adding, displaying, searching, updating, and deleting shops
 void addShop() {
     if (sc == MAX) {
         cout << "Shop storage full.\n";
