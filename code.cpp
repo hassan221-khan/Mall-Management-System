@@ -345,4 +345,21 @@ void salesReport() {
     cout << "Total Bills: " << bc << "\n";
     cout << "Total Discounts: Rs. " << discounts << "\n";
     cout << "Total Sales: Rs. " << sales << "\n";
-}
+
+}  
+// ADMIN MENU
+void adminMenu() {
+    int ch;
+
+    do {
+        heading("ADMIN PANEL");
+
+        cout << "1. Mall Information\n";
+        cout << "2. Shop Management\n";
+        cout << "3. Billing System\n";
+        cout << "4. Shop Directory\n";
+        cout << "5. Admin Dashboard\n";
+        cout << "6. Sales Report\n";
+        cout << "7. Save Records\n";
+        cout << "8. Logout\n";
+
