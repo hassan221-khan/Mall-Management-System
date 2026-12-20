@@ -293,3 +293,21 @@ void billing() {
     cout << "Discount: Rs. " << discount << "\n";
     cout << "Final Amount: Rs. " << subtotal - discount << "\n";
 }
+// SHOP DIRECTORY
+void directory() {
+    int floor = getInt("Floor (0 for all): ");
+    bool found = false;
+
+    for (int i = 0; i < sc; i++) {
+        if (floor == 0 || sFloor[i] == floor) {
+            cout << sID[i] << " | " << sName[i]
+                 << " | " << sCategory[i]
+                 << " | Floor " << sFloor[i] << "\n";
+
+            found = true;
+        }
+    }
+
+    if (!found)
+        cout << "No shops found.\n";
+}
