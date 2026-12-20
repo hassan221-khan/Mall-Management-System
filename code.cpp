@@ -327,8 +327,7 @@ void dashboard() {
     cout << "Total Bills: " << bc << "\n";
     cout << "Sales Revenue: Rs. " << sales << "\n";
 
-
-    / SALES REPORT
+ / SALES REPORT
 void salesReport() {
     double sales = 0, discounts = 0;
 
