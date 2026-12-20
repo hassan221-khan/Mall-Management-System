@@ -25,14 +25,15 @@ int nextShop = 1001, nextBill = 1001;
 void line() {
     cout << "----------------------------------------\n";
 }
-
+// Prints a formatted section header with dashed lines above and below 
 void heading(string title) {
     cout << "\n";
     line();
     cout << "       " << title << "\n";
     line();
 }
-
+// INPUT VALIDATION FUNCTIONS
+// Safely reads an integer; prevents the program from crashing if the user types letters
 int getInt(string msg) {
     int x;
     cout << msg;
