@@ -79,7 +79,7 @@ void saveData() {
           << sCategory[i] << "|" << sFloor[i] << "|"
           << sRent[i] << "\n";
     f.close();
-
+//file for bills
     f.open("bills.txt");
     for (int i = 0; i < bc; i++)
         f << bID[i] << "|"
