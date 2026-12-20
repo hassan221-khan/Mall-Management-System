@@ -121,8 +121,6 @@ void loadData() {
         bc++;
     }
     f.close();
-<<<<<<< HEAD
-=======
 }
 // MALL INFORMATION
 void mallInfo() {
@@ -212,5 +210,4 @@ void deleteShop() {
     sc--;
     saveData();
     cout << "Shop deleted.\n";
->>>>>>> 06c0dfb2d95289e1e9e0daaef6266376adc68501
 }
