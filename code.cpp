@@ -350,12 +350,14 @@ void adminMenu() {
             case 3: billing(); break;
             case 4: directory(); break;
             case 5: dashboard(); break;
-            case 6:
+            case 6: {
                 heading("SALES REPORT");
                 if (bc == 0) {
                     cout << "No bills found.\n";
                     break;
                 }
+                double totalSales = 0;
+                double totalDiscounts = 0;
                 for (int i = 0; i < bc; i++) {
                     int shopIndex = findShop(sID, sc, bShop[i]);
                     cout << "Bill " << bID[i]
@@ -364,8 +366,14 @@ void adminMenu() {
                          << " | Subtotal: Rs. " << fixed << setprecision(2) << bSubtotal[i]
                          << " | Discount: Rs. " << bDiscount[i]
                          << " | Final: Rs. " << bFinal[i] << "\n";
+                    totalSales += bFinal[i];
+                    totalDiscounts += bDiscount[i];
                 }
+                cout << "Total Bills: " << bc << "\n";
+                cout << "Total Discounts: Rs. " << totalDiscounts << "\n";
+                cout << "Total Sales: Rs. " << totalSales << "\n";
                 break;
+            }
             case 7:
                 saveData();
                 cout << "Records saved.\n";
@@ -379,6 +387,19 @@ void adminMenu() {
     } while (ch != 8);
 }
 
+bool adminLogin() {
+    string user = getString("Username: ");
+    string pass = getString("Password: ");
+
+    if (user == "admin" && pass == "admin123") {
+        cout << "Login successful.\n";
+        return true;
+    }
+
+    cout << "Incorrect login.\n";
+    return false;
+}
+
 int main() {
     loadData();
 
@@ -390,13 +411,8 @@ int main() {
         ch = getInt("Choice: ");
 
         if (ch == 1) {
-            string username = getString("Username: ");
-            string password = getString("Password: ");
-
-            if (username == "admin" && password == "admin") {
+            if (adminLogin()) {
                 adminMenu();
-            } else {
-                cout << "Invalid username or password.\n";
             }
         } else if (ch != 0) {
             cout << "Invalid choice.\n";
