@@ -67,3 +67,58 @@ int findShop(int *a, int n, int id, int i = 0) {
     if (*(a + i) == id) return i;
     return findShop(a, n, id, i + 1);
 }
+
+// FILE HANDLING
+void saveData() {
+    ofstream f;
+
+    f.open("shops.txt");
+    for (int i = 0; i < sc; i++)
+        f << sID[i] << "|" << sName[i] << "|"
+          << sCategory[i] << "|" << sFloor[i] << "|"
+          << sRent[i] << "\n";
+    f.close();
+
+    f.open("bills.txt");
+    for (int i = 0; i < bc; i++)
+        f << bID[i] << "|"
+          << bShop[i] << "|" << bSubtotal[i] << "|"
+          << bDiscount[i] << "|" << bFinal[i] << "\n";
+    f.close();
+}
+
+void loadData() {
+    string row, temp;
+
+    ifstream f("shops.txt");
+    while (getline(f, row) && sc < MAX) {
+        stringstream ss(row);
+        getline(ss, temp, '|'); sID[sc] = stoi(temp);
+        getline(ss, sName[sc], '|');
+        getline(ss, sCategory[sc], '|');
+        getline(ss, temp, '|'); sFloor[sc] = stoi(temp);
+        getline(ss, temp); sRent[sc] = stod(temp);
+
+        if (sID[sc] >= nextShop)
+            nextShop = sID[sc] + 1;
+
+        sc++;
+    }
+    f.close();
+
+    f.open("bills.txt");
+    while (getline(f, row) && bc < MAX) {
+        stringstream ss(row);
+        getline(ss, temp, '|'); bID[bc] = stoi(temp);
+        getline(ss, temp, '|'); bShop[bc] = stoi(temp);
+        getline(ss, temp, '|'); bSubtotal[bc] = stod(temp);
+        getline(ss, temp, '|'); bDiscount[bc] = stod(temp);
+        getline(ss, temp); bFinal[bc] = stod(temp);
+
+        if (bID[bc] >= nextBill)
+            nextBill = bID[bc] + 1;
+
+        bc++;
+    }
+    f.close();
+}
